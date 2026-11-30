@@ -52,10 +52,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
-      - uses: taiki-e/setup-cross-toolchain-action@v1
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
+      - uses: taiki-e/setup-cross-toolchain-action@0375eb1d01bea430aa3202965839a7092960a23b # v1
         with:
           target: ${{ matrix.target }}
         if: matrix.target != ''
@@ -73,15 +73,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@main
+        uses: taiki-e/github-actions/install-rust@1e3f2f5106023b8c01467886d609f05a81adc29b # main
         with:
           toolchain: ${{ matrix.rust }}
       # cargo does not support for --features/--no-default-features with workspace, so use cargo-hack instead.
       # Refs: cargo#3620, cargo#4106, cargo#4463, cargo#4753, cargo#5015, cargo#5364, cargo#6195
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       # remove dev-dependencies to avoid https://github.com/rust-lang/cargo/issues/4866
       - run: cargo hack --remove-dev-deps --workspace
       # Check no-default-features
@@ -108,13 +108,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@main
+        uses: taiki-e/github-actions/install-rust@1e3f2f5106023b8c01467886d609f05a81adc29b # main
         with:
           toolchain: ${{ matrix.rust }}
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       # remove dev-dependencies to avoid https://github.com/rust-lang/cargo/issues/4866
       - run: cargo hack --remove-dev-deps --workspace
       # Check default features
@@ -143,13 +143,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@main
+        uses: taiki-e/github-actions/install-rust@1e3f2f5106023b8c01467886d609f05a81adc29b # main
         with:
           toolchain: ${{ matrix.rust }}
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       - run: cargo hack build --workspace --no-dev-deps
       - run: cargo build --tests --features default,thread-pool,io-compat --manifest-path futures/Cargo.toml
 
@@ -158,13 +158,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       - name: Install cargo-minimal-versions
-        uses: taiki-e/install-action@cargo-minimal-versions
+        uses: taiki-e/install-action@b5c987ad55d103138afcb7decc2f44e2405974f2 # cargo-minimal-versions
       - run: cargo minimal-versions build --workspace --ignore-private --all-features
 
   no-std:
@@ -180,13 +180,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
         with:
           target: ${{ matrix.target }}
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       # remove dev-dependencies to avoid https://github.com/rust-lang/cargo/issues/4866
       - run: cargo hack --remove-dev-deps --workspace
       - run: |
@@ -214,9 +214,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
       - run: cargo bench --workspace --all-features
 
   features:
@@ -224,11 +224,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
       - name: Install cargo-hack
-        uses: taiki-e/install-action@cargo-hack
+        uses: taiki-e/install-action@c6309adf3e5f90048baf1689eb4b53df55f87955 # cargo-hack
       # Check each specified feature works properly
       # * `--feature-powerset` - run for the feature powerset of the package
       # * `--depth 2` - limit the max number of simultaneous feature flags of `--feature-powerset`
@@ -247,9 +247,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
         with:
           component: miri
       - run: cargo miri test --workspace --all-features -- --skip panic_on_drop_fut
@@ -276,7 +276,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - run: |
           printf 'TARGET=x86_64-unknown-linux-gnuasan\n' >>"${GITHUB_ENV}"
           printf 'ASAN_OPTIONS=detect_stack_use_after_return=1\n' >>"${GITHUB_ENV}"
@@ -287,7 +287,7 @@ jobs:
       - run: |
           printf 'TARGET=x86_64-unknown-linux-gnutsan\n' >>"${GITHUB_ENV}"
         if: matrix.sanitizer == 'thread'
-      - uses: taiki-e/github-actions/install-rust@nightly
+      - uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
         with:
           target: ${{ env.TARGET }}
       - run: cargo test --workspace --all-features --target x86_64-unknown-linux-gnu --lib --tests -- --skip panic_on_drop_fut
@@ -302,9 +302,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@stable
+        uses: taiki-e/github-actions/install-rust@ad0ff15a3caeeca178d3800bf67da910b1ae4e6d # stable
         with:
           component: clippy
       - run: cargo clippy --workspace --all-features --lib --bins --tests --examples
@@ -313,12 +313,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@stable
+        uses: taiki-e/github-actions/install-rust@ad0ff15a3caeeca178d3800bf67da910b1ae4e6d # stable
         with:
           component: rustfmt
-      - uses: taiki-e/install-action@v2
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: zizmor
       - run: cargo fmt --all -- --check
@@ -331,9 +331,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: taiki-e/checkout-action@v1
+      - uses: taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b # v1
       - name: Install Rust
-        uses: taiki-e/github-actions/install-rust@nightly
+        uses: taiki-e/github-actions/install-rust@07fdd59fc739a2cd1ce14d06804ee020ff47063c # nightly
       - run: cargo doc --workspace --no-deps --all-features
         env:
           RUSTDOCFLAGS: ${{ env.RUSTDOCFLAGS }} --cfg docsrs
